@@ -57,6 +57,16 @@ cargo clippy --no-deps --package google-cloud-lro --all-targets -- --deny warnin
 cargo clippy --no-deps --package google-cloud-lro --all-features --all-targets --profile=test -- --deny warnings
 
 cargo clean
+echo "==== google-cloud-auth ===="
+for sub in test doc; do
+  cargo "${sub}" --profile=ci --package google-cloud-auth --features idtoken
+  cargo "${sub}" --profile=ci --package google-cloud-auth --features gdch
+  cargo "${sub}" --profile=ci --package google-cloud-auth --all-features
+done
+cargo clippy --no-deps --package google-cloud-auth --all-targets -- --deny warnings
+cargo clippy --no-deps --package google-cloud-auth --all-features --all-targets --profile=test -- --deny warnings
+
+cargo clean
 echo "==== google-cloud-storage ===="
 for sub in test doc; do
   cargo "${sub}" --profile=ci --package google-cloud-storage --no-default-features
